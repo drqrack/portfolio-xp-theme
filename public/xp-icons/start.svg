@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Windows XP Start Button Icon -->
+  <rect x="4" y="4" width="24" height="24" rx="2" fill="#1BA618"/>
+  <path d="M8 8L12 8.5L16 9L20 8.5L24 8V16L20 16.5L16 17L12 16.5L8 16V8Z" fill="white"/>
+  <path d="M8 17L12 17.5L16 18L20 17.5L24 17V24L20 23.5L16 23L12 23.5L8 24V17Z" fill="white"/>
+</svg>

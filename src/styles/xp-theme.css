@@ -1,0 +1,281 @@
+/* Windows XP Theme Colors */
+:root {
+  --xp-blue: #0055E5;
+  --xp-blue-lighter: #2B7CFF;
+  --xp-title-active: linear-gradient(to right, #0A246A, #A6CAF0);
+  --xp-title-inactive: linear-gradient(to right, #7B8FC7, #B5C6E7);
+  --xp-window-bg: #ECE9D8;
+  --xp-taskbar: #235BDB;
+  --xp-start-btn-green: #2F9134;
+  --xp-start-btn-edge: #3C842B;
+  --xp-border: #1C46B3;
+  --xp-desktop: #108080;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Tahoma', sans-serif;
+  background: url('/xp-icons/windows-xp.jpg') center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  height: 100vh;
+  color: white;
+}
+
+/* XP Taskbar */
+#taskbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background: var(--xp-taskbar);
+  display: flex;
+  align-items: center;
+  padding: 0;
+  box-shadow: 
+    inset 0 1px 2px rgba(255, 255, 255, 0.7),
+    0 -1px 3px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  justify-content: space-between;
+}
+
+#start-button {
+  height: 25px;
+  padding: 1px 4px;
+  margin: 2px 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: linear-gradient(to bottom, #3BAA45, var(--xp-start-btn-green));
+  border: 1px solid var(--xp-start-btn-edge);
+  border-radius: 3px;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 
+    inset 1px 1px 1px rgba(255, 255, 255, 0.3),
+    inset -1px -1px 1px rgba(0, 0, 0, 0.2);
+}
+
+/* Icons */
+.taskbar-left {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 2px;
+}
+
+.quick-launch {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 4px;
+  gap: 1px;
+  border-right: 1px solid #1752B5;
+  margin-right: 2px;
+}
+
+.taskbar-middle {
+  flex: 1;
+  margin: 0 4px;
+  height: 100%;
+  min-width: 50px;
+}
+
+.taskbar-icon {
+  height: 22px;
+  padding: 2px 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: white;
+  font-size: 11px;
+  border-radius: 2px;
+}
+
+.taskbar-icon img {
+  width: 16px;
+  height: 16px;
+}
+
+.taskbar-icon span {
+  font-size: 11px;
+  color: white;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.3);
+}
+
+.taskbar-icon:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* XP Start Menu (optional) */
+#start-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #f0f0f0;
+  z-index: 999;
+  display: none;
+}
+
+#start-menu.open {
+  display: block;
+}
+
+#start-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#start-menu li {
+  padding: 8px;
+  border-bottom: 1px solid #e0e0e0;
+  cursor: pointer;
+}
+
+/* System Tray */
+.system-tray {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: linear-gradient(to bottom, #2B73E1, #1C50C2);
+  padding: 0 8px;
+  border-left: 1px solid #1346B8;
+  height: 100%;
+}
+
+.system-tray img {
+  width: 16px;
+  height: 16px;
+  padding: 2px;
+  cursor: pointer;
+}
+
+.system-tray img:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+
+.clock {
+  color: white;
+  font-size: 11px;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+  padding: 0 2px;
+  min-width: 40px;
+  text-align: right;
+}
+
+/* Main Content */
+.window {
+  background-color: rgba(236, 233, 216, 0.95);
+  border: 1px solid var(--xp-border);
+  border-radius: 8px 8px 0 0;
+  box-shadow: 
+    2px 2px 10px rgba(0, 0, 0, 0.3),
+    inset 1px 1px 1px white;
+  margin: 20px;
+  min-width: 300px;
+  backdrop-filter: blur(5px);
+}
+
+.window-header {
+  background: var(--xp-title-active);
+  color: white;
+  padding: 5px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 8px 8px 0 0;
+  font-weight: bold;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+.window-controls {
+  display: flex;
+  gap: 2px;
+}
+
+.window-controls button {
+  width: 21px;
+  height: 21px;
+  border: 1px solid white;
+  border-radius: 3px;
+  background: linear-gradient(to bottom, #F7F7F7, #E0E0E0);
+  color: black;
+  font-family: 'Tahoma', sans-serif;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-left: 2px;
+}
+
+.window-controls .close {
+  background: linear-gradient(to bottom, #F7A7A7, #E06060);
+  color: white;
+  font-weight: bold;
+}
+
+.window-content {
+  padding: 10px;
+  background-color: var(--xp-window-bg);
+}
+
+.notepad-content {
+  background: white;
+  padding: 20px;
+  font-family: 'Lucida Console', Monaco, monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  height: calc(100vh - 150px);
+  overflow-y: auto;
+}
+
+.notepad-content pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: inherit;
+}
+
+.xp-portfolio {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.main-container {
+  flex: 1;
+  display: flex;
+  position: relative;
+}
+
+/* XP Icons (SVGs) */
+.icon-svgs {
+  background: #000000;
+  border-radius: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 0 5px #000000;
+}
+
+/* Optional: Add XP-style font */
+/* You can use: */
+/* @import url('https://fonts.googleapis.com/css2?family=Segoe+UI&display=swap'); */

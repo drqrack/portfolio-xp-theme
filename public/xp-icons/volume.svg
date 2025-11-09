@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Windows XP Volume Icon -->
+  <path d="M0 6H3L6 3V13L3 10H0V6Z" fill="#FFFFFF"/>
+  <path d="M8 4C9.1 4 10 6 10 8C10 10 9.1 12 8 12" stroke="#FFFFFF" stroke-width="1"/>
+  <path d="M10 2C12.2 2 14 4.7 14 8C14 11.3 12.2 14 10 14" stroke="#FFFFFF" stroke-width="1"/>
+</svg>

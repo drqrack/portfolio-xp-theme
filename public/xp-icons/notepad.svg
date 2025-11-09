@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Notepad base -->
+  <path d="M6 3H26V29H6V3Z" fill="#FFFFFF"/>
+  <path d="M6 3H26V29H6V3Z" stroke="#000000" stroke-width="1"/>
+  
+  <!-- Paper lines -->
+  <line x1="8" y1="8" x2="24" y2="8" stroke="#CCCCCC" stroke-width="1"/>
+  <line x1="8" y1="12" x2="24" y2="12" stroke="#CCCCCC" stroke-width="1"/>
+  <line x1="8" y1="16" x2="24" y2="16" stroke="#CCCCCC" stroke-width="1"/>
+  <line x1="8" y1="20" x2="24" y2="20" stroke="#CCCCCC" stroke-width="1"/>
+  <line x1="8" y1="24" x2="24" y2="24" stroke="#CCCCCC" stroke-width="1"/>
+  
+  <!-- Top spiral -->
+  <path d="M7 2C7 2 8 1 9 2M11 2C11 2 12 1 13 2M15 2C15 2 16 1 17 2M19 2C19 2 20 1 21 2M23 2C23 2 24 1 25 2" stroke="#666666" stroke-width="1"/>
+</svg>
