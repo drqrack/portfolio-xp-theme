@@ -35,7 +35,7 @@ body {
   display: flex;
   align-items: center;
   padding: 0;
-  box-shadow: 
+  box-shadow:
     inset 0 1px 2px rgba(255, 255, 255, 0.7),
     0 -1px 3px rgba(0, 0, 0, 0.2);
   z-index: 1000;
@@ -56,7 +56,7 @@ body {
   font-weight: bold;
   font-size: 14px;
   cursor: pointer;
-  box-shadow: 
+  box-shadow:
     inset 1px 1px 1px rgba(255, 255, 255, 0.3),
     inset -1px -1px 1px rgba(0, 0, 0, 0.2);
 }
@@ -113,6 +113,48 @@ body {
 .taskbar-icon:hover {
   background: rgba(255, 255, 255, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Opened icons area next to start button */
+.taskbar-opened {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 6px;
+}
+
+.taskbar-opened .taskbar-icon {
+  position: relative;
+  padding-right: 20px;
+  /* space for close */
+}
+
+.taskbar-opened .taskbar-icon img {
+  width: 16px;
+  height: 16px;
+}
+
+.taskbar-opened .taskbar-icon .icon-close {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  background: #e04c4c;
+  color: white;
+  font-size: 11px;
+  line-height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.taskbar-opened .taskbar-icon .icon-close:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.2);
 }
 
 /* XP Start Menu (optional) */
@@ -180,7 +222,7 @@ body {
   background-color: rgba(236, 233, 216, 0.95);
   border: 1px solid var(--xp-border);
   border-radius: 8px 8px 0 0;
-  box-shadow: 
+  box-shadow:
     2px 2px 10px rgba(0, 0, 0, 0.3),
     inset 1px 1px 1px white;
   margin: 20px;
@@ -198,6 +240,149 @@ body {
   border-radius: 8px 8px 0 0;
   font-weight: bold;
   text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+/* make window headers draggable */
+.window-drag-handle {
+  cursor: move;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+
+.draggable-window {
+  width: 480px;
+  max-width: calc(100vw - 40px);
+  max-height: calc(100vh - 60px);
+  transition: all 0.3s ease;
+}
+
+.window.maximized {
+  width: 100% !important;
+  height: calc(100vh - 30px) !important;
+  /* account for taskbar */
+  max-width: 100% !important;
+  max-height: calc(100vh - 30px) !important;
+  top: 0 !important;
+  left: 0 !important;
+}
+
+.window-content {
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+
+.window.maximized .window-content {
+  max-height: calc(100vh - 90px);
+}
+
+.resume-content {
+  height: 100%;
+  overflow-y: auto;
+  padding-right: 12px;
+}
+
+/* Resume window specific styles */
+.resume-window {
+  width: 680px;
+}
+
+.resume-content {
+  padding: 32px !important;
+  font-family: 'Consolas', 'Lucida Console', Monaco, monospace;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.resume-content h1 {
+  color: #000;
+  margin: 0 0 8px 0;
+  font-size: 24px;
+}
+
+.resume-content h2 {
+  color: #1a0dab;
+  margin: 24px 0 12px 0;
+  font-size: 18px;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 4px;
+}
+
+.resume-content .contact-info {
+  color: #444;
+  margin: 16px 0;
+}
+
+.resume-content .section {
+  margin: 20px 0;
+}
+
+.resume-content .job-title {
+  font-weight: bold;
+  color: #000;
+}
+
+.resume-content .job-period {
+  color: #666;
+}
+
+.resume-content ul {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.resume-content li {
+  margin: 4px 0;
+}
+
+.resume-toolbar {
+  background: #f0f0f0;
+  border-bottom: 1px solid #ccc;
+  padding: 4px 8px;
+  display: flex;
+  gap: 4px;
+}
+
+.resume-toolbar button {
+  padding: 2px 8px;
+  background: white;
+  border: 1px solid #999;
+  border-radius: 3px;
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.resume-toolbar button:hover {
+  background: #f5f5f5;
+}
+
+.resume-toolbar button img {
+  width: 16px;
+  height: 16px;
+}
+
+@media print {
+  .resume-content {
+    padding: 20px !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .resume-content,
+  .resume-content * {
+    visibility: visible;
+  }
+
+  .resume-content {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
 }
 
 .window-controls {
@@ -279,3 +464,549 @@ body {
 /* Optional: Add XP-style font */
 /* You can use: */
 /* @import url('https://fonts.googleapis.com/css2?family=Segoe+UI&display=swap'); */
+
+/* Desktop icons layout */
+.main-area {
+  position: relative;
+  padding: 20px;
+  height: calc(100vh - 30px);
+  /* leave space for taskbar */
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+.desktop-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 96px);
+  gap: 18px 28px;
+  align-items: start;
+  align-content: start;
+  padding-top: 8px;
+}
+
+.desktop-icon {
+  width: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: white;
+  cursor: default;
+  user-select: none;
+  padding: 4px;
+}
+
+.desktop-icon img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  margin-bottom: 6px;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5));
+}
+
+.desktop-icon span {
+  font-size: 12px;
+  color: white;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.6);
+  word-break: break-word;
+}
+
+.desktop-icon:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 4px;
+}
+
+.desktop-icon.dragging {
+  opacity: 0.5;
+  transform: scale(0.95);
+}
+
+/* ==================== START MENU ==================== */
+.start-menu {
+  position: fixed;
+  bottom: 30px;
+  left: 0;
+  width: 380px;
+  background: linear-gradient(to bottom, #3168d5, #4a7de0);
+  border: 2px solid #1a3c8a;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  z-index: 10000;
+  font-family: 'Tahoma', sans-serif;
+  overflow: hidden;
+}
+
+.start-menu-header {
+  background: linear-gradient(to bottom, #2a5cc7, #1a4ba8);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #1a3c8a;
+}
+
+.start-menu-header .user-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  object-fit: cover;
+}
+
+.start-menu-header .user-name {
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.start-menu-content {
+  display: flex;
+  background: white;
+  min-height: 300px;
+}
+
+.start-menu-left {
+  flex: 1;
+  background: white;
+  padding: 8px 0;
+  border-right: 1px solid #d4d4d4;
+}
+
+.start-menu-right {
+  width: 160px;
+  background: linear-gradient(to bottom, #d3e5fa, #b8d4f1);
+  padding: 8px 0;
+}
+
+.start-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  cursor: pointer;
+  color: #000;
+  font-size: 12px;
+  transition: background 0.1s;
+}
+
+.start-menu-item:hover {
+  background: #316ac5;
+  color: white;
+}
+
+.start-menu-item:hover img {
+  filter: brightness(1.2);
+}
+
+.start-menu-item img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.start-menu-item.highlight {
+  font-weight: bold;
+}
+
+.start-menu-item.highlight img {
+  width: 32px;
+  height: 32px;
+}
+
+.start-menu-separator {
+  height: 1px;
+  background: linear-gradient(to right, transparent, #d4d4d4, transparent);
+  margin: 6px 12px;
+}
+
+.start-menu-footer {
+  background: linear-gradient(to bottom, #3168d5, #2a5cc7);
+  padding: 8px 16px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 1px solid #1a3c8a;
+}
+
+.start-menu-footer-item {
+  padding: 6px 12px;
+  color: white;
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.start-menu-footer-item:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.start-menu-footer-item.shutdown {
+  background: linear-gradient(to bottom, #e86b6b, #d85050);
+  border: 1px solid #b04040;
+}
+
+.start-menu-footer-item.shutdown:hover {
+  background: linear-gradient(to bottom, #f07070, #e05555);
+}
+
+/* Active state for Start button */
+#start-button.active {
+  background: linear-gradient(to bottom, #2d8a35, #1e6b25);
+  box-shadow: inset 2px 2px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* ==================== WINDOW CONTENT STYLES ==================== */
+
+/* Internet Explorer Window */
+.explorer-content {
+  background: white;
+  min-height: 350px;
+}
+
+.explorer-toolbar {
+  background: linear-gradient(to bottom, #f5f5f5, #e8e8e8);
+  padding: 4px 8px;
+  border-bottom: 1px solid #ccc;
+  display: flex;
+  gap: 4px;
+}
+
+.explorer-toolbar button {
+  padding: 4px 8px;
+  background: linear-gradient(to bottom, #fff, #e8e8e8);
+  border: 1px solid #999;
+  border-radius: 3px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.explorer-toolbar button:hover {
+  background: linear-gradient(to bottom, #e8f4ff, #c8e0ff);
+  border-color: #6699cc;
+}
+
+.explorer-address-bar {
+  background: #f0f0f0;
+  padding: 4px 8px;
+  border-bottom: 1px solid #ccc;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.explorer-address-bar span {
+  font-size: 12px;
+  color: #333;
+}
+
+.explorer-address-bar input {
+  flex: 1;
+  padding: 4px 8px;
+  border: 1px solid #7f9db9;
+  font-size: 12px;
+}
+
+.explorer-address-bar button {
+  padding: 4px 12px;
+  background: linear-gradient(to bottom, #fff, #e8e8e8);
+  border: 1px solid #999;
+  border-radius: 3px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.explorer-body {
+  padding: 16px;
+  color: #000;
+}
+
+.explorer-body h2 {
+  margin: 0 0 16px 0;
+  font-size: 18px;
+  color: #003399;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.project-card {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  background: linear-gradient(to bottom, #fff, #f5f5f5);
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.project-card:hover {
+  background: linear-gradient(to bottom, #e8f4ff, #d0e8ff);
+  border-color: #6699cc;
+}
+
+.project-card img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.project-info h3 {
+  margin: 0 0 4px 0;
+  font-size: 13px;
+  color: #003399;
+}
+
+.project-info p {
+  margin: 0;
+  font-size: 11px;
+  color: #666;
+}
+
+/* Documents Window */
+.documents-content {
+  background: white;
+  min-height: 300px;
+}
+
+.folder-toolbar {
+  background: linear-gradient(to bottom, #f5f5f5, #e8e8e8);
+  padding: 8px 12px;
+  border-bottom: 1px solid #ccc;
+  font-size: 14px;
+  color: #003399;
+  font-weight: bold;
+}
+
+.folder-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 20px;
+}
+
+.folder-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.folder-item:hover {
+  background: rgba(49, 106, 197, 0.1);
+}
+
+.folder-item img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.folder-item span {
+  font-size: 11px;
+  color: #000;
+  text-align: center;
+  word-break: break-word;
+}
+
+/* My Computer Window */
+.mycomputer-content {
+  background: white;
+  padding: 16px;
+  color: #000;
+  min-height: 300px;
+}
+
+.system-info-header h2 {
+  margin: 0 0 16px 0;
+  color: #003399;
+  font-size: 18px;
+}
+
+.drives-section h3,
+.links-section h3 {
+  margin: 16px 0 12px 0;
+  font-size: 14px;
+  color: #333;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 4px;
+}
+
+.drive-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.drive-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.drive-item img {
+  width: 32px;
+  height: 32px;
+}
+
+.drive-info {
+  flex: 1;
+}
+
+.drive-name {
+  font-weight: bold;
+  font-size: 12px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.drive-bar {
+  height: 12px;
+  background: #e0e0e0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.drive-used {
+  height: 100%;
+  background: linear-gradient(to bottom, #6699ff, #3366cc);
+}
+
+.drive-space {
+  font-size: 10px;
+  color: #666;
+}
+
+.quick-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.quick-link {
+  padding: 8px 16px;
+  background: linear-gradient(to bottom, #fff, #e8e8e8);
+  border: 1px solid #999;
+  border-radius: 4px;
+  text-decoration: none;
+  color: #003399;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.quick-link:hover {
+  background: linear-gradient(to bottom, #e8f4ff, #c8e0ff);
+  border-color: #6699cc;
+}
+
+/* Users / About Me Window */
+.users-content {
+  background: white;
+  padding: 20px;
+  color: #000;
+  min-height: 350px;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #316ac5;
+  margin-bottom: 16px;
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  border: 3px solid #316ac5;
+  object-fit: cover;
+}
+
+.profile-info h2 {
+  margin: 0 0 4px 0;
+  color: #003399;
+  font-size: 20px;
+}
+
+.profile-title {
+  margin: 0 0 4px 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.profile-location {
+  margin: 0;
+  font-size: 12px;
+  color: #888;
+}
+
+.about-section,
+.interests-section,
+.social-section {
+  margin-bottom: 16px;
+}
+
+.about-section h3,
+.interests-section h3,
+.social-section h3 {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  color: #003399;
+}
+
+.about-section p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #333;
+}
+
+.interest-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  padding: 4px 12px;
+  background: linear-gradient(to bottom, #e8f4ff, #d0e8ff);
+  border: 1px solid #99c4ea;
+  border-radius: 12px;
+  font-size: 11px;
+  color: #003399;
+}
+
+.social-links {
+  display: flex;
+  gap: 12px;
+}
+
+.social-links a {
+  padding: 6px 16px;
+  background: linear-gradient(to bottom, #316ac5, #2856a0);
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.social-links a:hover {
+  background: linear-gradient(to bottom, #4080dd, #316ac5);
+}
